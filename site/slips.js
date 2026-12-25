@@ -1,0 +1,28 @@
+// The eight slips. Each one is a rule that feels right, works sometimes, and is false.
+export const SLIPS = [
+  {id: "linear", icon: "M4 24h9l4-8 4 8h9M17 16V6M13 10l4-4 4 4",
+    en: {name: "Splits what can’t be split", rule: "Treating roots, squares, fractions and logs as if they could be shared out over a sum.", test: "Try it with 9 and 16: \\(\\sqrt{9+16}=5\\), but \\(\\sqrt9+\\sqrt{16}=7\\).", fix: "Only multiplying shares out over a sum. For anything else, do the sum first."},
+    es: {name: "Reparte lo que no se reparte", rule: "Tratar raíces, cuadrados, fracciones y logaritmos como si se pudieran repartir en una suma.", test: "Pruébalo con 9 y 16: \\(\\sqrt{9+16}=5\\), pero \\(\\sqrt9+\\sqrt{16}=7\\).", fix: "Solo la multiplicación se reparte en una suma. Con lo demás, primero haz la suma."}},
+  {id: "sign", icon: "M5 17h12M21 17h3M28 17h1",
+    en: {name: "Drops a minus", rule: "A minus sign reaches the first term and never gets to the second.", test: "Try it: \\(10-(3+2)=5\\). Dropping the minus gives \\(10-3+2=9\\).", fix: "Write the brackets, then change every sign inside them in one go."},
+    es: {name: "Pierde un menos", rule: "El signo menos llega al primer término y nunca al segundo.", test: "Pruébalo: \\(10-(3+2)=5\\). Si pierdes el menos, sale \\(10-3+2=9\\).", fix: "Escribe el paréntesis y cambia de una vez todos los signos de adentro."}},
+  {id: "flip", icon: "M8 8l12 9-12 9M26 8L14 17l12 9",
+    en: {name: "Forgets to turn the sign", rule: "Dividing an inequality by a negative number and leaving it pointing the same way.", test: "Try it: \\(2<5\\). Multiply by \\(-1\\) and \\(-2<-5\\) is false.", fix: "Negative times or divided by: turn it around. Adding and subtracting never turn it."},
+    es: {name: "No voltea la desigualdad", rule: "Dividir una desigualdad entre un negativo y dejarla apuntando al mismo lado.", test: "Pruébalo: \\(2<5\\). Multiplica por \\(-1\\) y \\(-2<-5\\) es falso.", fix: "Si multiplicas o divides por un negativo, voltéala. Sumar o restar nunca la voltea."}},
+  {id: "half", icon: "M5 26h7v-7h7v-7h4M23 6v9M27 6v9",
+    en: {name: "Stops one step early", rule: "The work is right, but the answer given is a value from halfway through.", test: "A square has area 49. \\(x^2=49\\) is not the side. The side is 7.", fix: "Before you choose, read the question’s last line again. Is that what you found?"},
+    es: {name: "Se detiene un paso antes", rule: "El procedimiento está bien, pero la respuesta es un valor de la mitad del camino.", test: "Un cuadrado tiene área 49. \\(x^2=49\\) no es el lado. El lado es 7.", fix: "Antes de elegir, relee lo último que pide la pregunta. ¿Es eso lo que encontraste?"}},
+  {id: "inverse", icon: "M9 13a9 9 0 0 1 16-2M25 5v6h-6M25 21a9 9 0 0 1-16 2M9 29v-6h6",
+    en: {name: "Undoes it the wrong way", rule: "Mixing up opposite, reciprocal and inverse.", test: "Try it: \\(2^{-1}=\\frac12\\), not \\(-2\\). And undoing “double it” is halving, not \\(\\frac{1}{2x}\\).", fix: "Say what the operation does, then say what takes you back."},
+    es: {name: "Lo deshace al revés", rule: "Confundir opuesto, recíproco e inverso.", test: "Pruébalo: \\(2^{-1}=\\frac12\\), no \\(-2\\). Y deshacer “duplicar” es sacar mitad, no \\(\\frac{1}{2x}\\).", fix: "Di qué hace la operación y después di qué te regresa."}},
+  {id: "cancel", icon: "M8 8h18M8 26h18M5 17h24M24 5L10 29",
+    en: {name: "Cancels terms, not factors", rule: "Crossing out matching pieces of a fraction that are added, not multiplied.", test: "Try it with numbers: \\(\\frac{3+5}{3}=\\frac83\\). Crossing out the 3s gives 5.", fix: "Factor first. Cross out only what multiplies the whole top and the whole bottom."},
+    es: {name: "Cancela sumandos, no factores", rule: "Tachar partes iguales de una fracción que se suman en vez de multiplicarse.", test: "Pruébalo con números: \\(\\frac{3+5}{3}=\\frac83\\). Si tachas los 3, sale 5.", fix: "Factoriza primero. Tacha solo lo que multiplica a todo arriba y a todo abajo."}},
+  {id: "order", icon: "M7 9h4M9 9v16M15 9h12M15 17h12M15 25h12",
+    en: {name: "Wrong thing first", rule: "Working left to right instead of powers, then products, then sums.", test: "Try it: \\(2+3\\cdot4=14\\), not 20. And \\(-3^2=-9\\).", fix: "Circle the powers and products before you touch a plus sign."},
+    es: {name: "Empieza por lo que no va", rule: "Ir de izquierda a derecha en vez de potencias, luego productos, luego sumas.", test: "Pruébalo: \\(2+3\\cdot4=14\\), no 20. Y \\(-3^2=-9\\).", fix: "Encierra las potencias y los productos antes de tocar un signo más."}},
+  {id: "lost", icon: "M17 28V17M17 17L8 8M17 17l9-9M8 8v6M8 8h6",
+    en: {name: "Loses a solution", rule: "Finding one answer and forgetting the other branch.", test: "Try it: \\((-3)^2=9\\) too, so \\(x^2=9\\) has two answers.", fix: "Even powers and absolute values fork. Write both roads before you go down one."},
+    es: {name: "Pierde una solución", rule: "Encontrar una respuesta y olvidar la otra rama.", test: "Pruébalo: \\((-3)^2=9\\) también, así que \\(x^2=9\\) tiene dos respuestas.", fix: "Las potencias pares y el valor absoluto se bifurcan. Escribe los dos caminos antes de tomar uno."}},
+];
+export const INDEX = Object.fromEntries(SLIPS.map((s, i) => [s.id, i]));
